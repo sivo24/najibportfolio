@@ -1,0 +1,103 @@
+@page "/contact"
+
+<PageTitle>Contact - Najib Dimaronsing</PageTitle>
+
+<div class="container my-5">
+    <div class="row">
+        <div class="col-lg-8 mx-auto">
+            <h1 class="text-center mb-5">Get In Touch</h1>
+            
+            <div class="row mb-5">
+                <div class="col-md-4 mb-3">
+                    <div class="text-center p-4 border rounded">
+                        <i class="bi bi-envelope-fill fs-1 text-primary mb-3"></i>
+                        <h5>Email</h5>
+                        <p>najibdimaronsing@gmail.com</p>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <div class="text-center p-4 border rounded">
+                        <i class="bi bi-github fs-1 text-primary mb-3"></i>
+                        <h5>GitHub</h5>
+                        <a href="https://github.com/sivo24" target="_blank">najibdimaronsing</a>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <div class="text-center p-4 border rounded">
+                        <i class="bi bi-linkedin fs-1 text-primary mb-3"></i>
+                        <h5>LinkedIn</h5>
+                        <a href="https://linkedin.com/in/sivo24" target="_blank">Najib Dimaronsing</a>
+                    </div>
+                </div>
+            </div>
+
+            <form @onsubmit="SubmitForm" class="needs-validation" novalidate>
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Name</label>
+                        <input type="text" class="form-control @((!isValid && nameError) ? "is-invalid" : "")" @bind="form.Name" required />
+                        <div class="invalid-feedback">Please provide your name.</div>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Email</label>
+                        <input type="email" class="form-control @((!isValid && emailError) ? "is-invalid" : "")" @bind="form.Email" required />
+                        <div class="invalid-feedback">Please provide a valid email.</div>
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Message</label>
+                    <textarea class="form-control @((!isValid && messageError) ? "is-invalid" : "")" rows="5" @bind="form.Message" required></textarea>
+                    <div class="invalid-feedback">Please provide a message.</div>
+                </div>
+                <button type="submit" class="btn btn-primary btn-lg w-100" disabled="@isSubmitting">Send Message</button>
+            </form>
+
+            @if (!string.IsNullOrEmpty(submitMessage))
+            {
+                <div class="alert @(isSuccess ? "alert-success" : "alert-danger") mt-4">
+                    @submitMessage
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+@code {
+    private class ContactForm
+    {
+        public string Name { get; set; } = string.Empty;
+        public string Email { get; set; } = string.Empty;
+        public string Message { get; set; } = string.Empty;
+    }
+
+    private ContactForm form = new();
+    private bool isSubmitting = false;
+    private string submitMessage = string.Empty;
+    private bool isSuccess = false;
+    private bool isValid = true;
+    private bool nameError = false, emailError = false, messageError = false;
+
+    private async Task SubmitForm()
+    {
+        isValid = form.Name.Length > 0 && form.Email.Contains("@") && form.Message.Length > 0;
+        if (!isValid)
+        {
+            nameError = string.IsNullOrWhiteSpace(form.Name);
+            emailError = !form.Email.Contains("@");
+            messageError = string.IsNullOrWhiteSpace(form.Message);
+            return;
+        }
+
+        isSubmitting = true;
+        submitMessage = string.Empty;
+
+        // Simulate API call
+        await Task.Delay(1500);
+
+        submitMessage = "Thank you! Your message has been sent. I'll get back to you soon.";
+        isSuccess = true;
+        form = new();
+        isSubmitting = false;
+        StateHasChanged();
+    }
+}

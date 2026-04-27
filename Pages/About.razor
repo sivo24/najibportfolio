@@ -1,0 +1,87 @@
+@page "/about"
+@using MyPortfolio.Shared.Services
+@using MyPortfolio.Shared.Models
+@inject PortfolioService PortfolioService
+
+<PageTitle>About - Najib Dimaronsing</PageTitle>
+
+<div class="container my-5">
+    <div class="row">
+        <div class="col-lg-8 mx-auto text-center">
+            <img src="images/profile.png" alt="Najib Dimaronsing" class="img-fluid rounded-circle mb-4" style="width: 200px; height: 200px; object-fit: cover;" />
+            <h1 class="display-4 fw-bold mb-4">Najib Dimaronsing</h1>
+            <p class="lead mb-4">Passionate Software Engineer specializing in .NET and Blazor. Building modern web apps that scale.</p>
+            <a href="mailto:najib@example.com" class="btn btn-primary btn-lg me-2">Get In Touch</a>
+            <a href="/projects" class="btn btn-outline-primary btn-lg">View My Work</a>
+        </div>
+    </div>
+
+    <!-- Bio -->
+    <div class="row mt-5">
+        <div class="col-lg-8 mx-auto">
+            <h2 class="mb-4">About Me</h2>
+            <p class="lead">
+                Hello! I'm a full-stack developer with 5+ years of experience in .NET ecosystem. 
+                I love creating interactive web experiences with Blazor and crafting pixel-perfect UIs.
+                When not coding, I enjoy hiking, reading tech blogs, and contributing to open source.
+            </p>
+        </div>
+    </div>
+
+    <!-- Skills -->
+    <div class="row mt-5">
+        <div class="col-lg-8 mx-auto">
+            <h2 class="mb-4">Skills</h2>
+            <div class="skills-container">
+                @foreach (var skill in PortfolioService.GetSkills())
+                {
+                    <div class="skill-item mb-3">
+                        <div class="d-flex justify-content-between mb-1">
+                            <span>@skill.Name</span>
+                            <span>@skill.Proficiency.ToString() + "%"</span>
+                        </div>
+                        <div class="progress" style="height: 10px;">
+                            <div class="progress-bar bg-primary" style="width: @skill.Proficiency.ToString() + \"%\""></div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+
+    <!-- Experience -->
+    <div class="row mt-5">
+        <div class="col-lg-8 mx-auto">
+            <h2 class="mb-4">Experience</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <h5>Senior Developer @@TechCorp</h5>
+                    <span class="text-muted">2022 - Present</span>
+                    <p>Led Blazor migration project, improved performance by 40%.</p>
+                </div>
+                <div class="timeline-item">
+                    <h5>.NET Developer @@StartupX</h5>
+                    <span class="text-muted">2020 - 2022</span>
+                    <p>Built scalable APIs and web apps for 100k+ users.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.timeline-item {
+    position: relative;
+    padding-left: 30px;
+    margin-bottom: 20px;
+}
+.timeline-item::before {
+    content: "";
+    position: absolute;
+    left: 15px;
+    top: 0;
+    bottom: -20px;
+    width: 2px;
+    background: #dee2e6;
+}
+</style>
